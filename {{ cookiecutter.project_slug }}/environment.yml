@@ -2,10 +2,12 @@
 # mamba env create --file environment.yml
 name: {{ cookiecutter.project_slug }}
 channels:
-  - anaconda
   - conda-forge
-  - defaults
+#  - anaconda
+#  - defaults
 dependencies:
+  - python={{ cookiecutter.python_version }}
+  - pip
   - black
   - invoke
   - jupyter
@@ -25,23 +27,20 @@ dependencies:
   - pandas-flavor
   - pandas-profiling
   {% endif -%}
-  - pip
   - plotly
-  - pyjanitor
+  - pip:
+    - pyjanitor
   {% if cookiecutter.project_packages == "All" -%}
   - pylint
   {% endif -%}
   - pyprojroot
   {% if cookiecutter.project_packages == "All" -%}
   - pyspark
-  {% endif -%}
-  - python={{ cookiecutter.python_version }}
-  {% if cookiecutter.project_packages == "All" -%}
   - python-dotenv
   - scikit-learn
   {% endif -%}
   - seaborn
-  {% if cookiecutter.project_packages == "All" -%}
+ {% if cookiecutter.project_packages == "All" -%}
   - statsmodels
   - tensorflow
   {% endif -%}
